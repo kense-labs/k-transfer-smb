@@ -1,6 +1,6 @@
 # k-transfer-smb
 
-K0507 · 网络文件共享 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0507 · 网络文件共享 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SMB2/3 共享目录列举策略校验：强制禁用 SMB1（方言 >= 0x0202）、消息签名要求、安全共享名与分页上限。
 
@@ -11,7 +11,7 @@ SMB2/3 共享目录列举策略校验：强制禁用 SMB1（方言 >= 0x0202）�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_smb;`：
 
 ```sh
-k add kense-labs/k-transfer-smb --version "^0.1.0"
+k add kense-labs/k-transfer-smb --version "^0.1.1"
 k lock
 k audit
 ```
