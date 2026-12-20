@@ -19,5 +19,12 @@ fn main() {
     // 03: empty share listing
     let r0 = transfer_smb::list_share("empty", 0x0300, false, false, 0, 10);
     assert(r0.ok && r0.returned_entries == 0 && !r0.truncated);
+    // diagnostic coverage
+    assert(transfer_smb::smb_diagnostic(0) == "ok");
+    assert(transfer_smb::smb_diagnostic(1) == "invalid_share_name_or_limit");
+    assert(transfer_smb::smb_diagnostic(2) == "smb1_or_unknown_dialect_rejected");
+    assert(transfer_smb::smb_diagnostic(3) == "smb_signing_required");
+    assert(transfer_smb::smb_diagnostic(99) == "unknown_smb_error");
+    assert(transfer_smb::smb_diagnostic(-1) == "unknown_smb_error");
     print("E2E OK");
 }
