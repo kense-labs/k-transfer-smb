@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_smb_core;
 import std;
 
 fn valid_share_name(s: const u8[:]) -> bool {

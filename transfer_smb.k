@@ -1,6 +1,6 @@
 namespace transfer_smb;
 import std;
-import .internal.core;
+import .internal.transfer_smb_core;
 
 struct ShareListResult {
     ok:               bool = false,
@@ -26,10 +26,10 @@ fn list_share(
     total_entries:   i64,
     max_entries:     i64,
 ) -> ShareListResult {
-    if !core::valid_share_name(share) || total_entries < 0 || max_entries < 1 {
+    if !transfer_smb_core::valid_share_name(share) || total_entries < 0 || max_entries < 1 {
         return ShareListResult { ok: false, rc: 1, .. };
     }
-    if dialect < 0x0202 || !core::known_dialect(dialect) {
+    if dialect < 0x0202 || !transfer_smb_core::known_dialect(dialect) {
         return ShareListResult { ok: false, rc: 2, .. };
     }
     if require_signing && !signed {
