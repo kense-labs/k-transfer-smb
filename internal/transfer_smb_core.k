@@ -1,7 +1,7 @@
 namespace transfer_smb_core;
 import std;
 
-fn valid_share_name(s: const u8[:]) -> bool {
+inline fn valid_share_name(s: const u8[:]) -> bool {
     if s.len == 0 || s.len > 64 { return false; }
     for i in s.len {
         let c = s[i];
@@ -11,6 +11,6 @@ fn valid_share_name(s: const u8[:]) -> bool {
     return true;
 }
 
-fn known_dialect(d: i64) -> bool {
+inline fn known_dialect(d: i64) -> bool {
     return d == 0x0202 || d == 0x0210 || d == 0x0300 || d == 0x0302 || d == 0x0311;
 }

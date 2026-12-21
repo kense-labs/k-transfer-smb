@@ -10,7 +10,7 @@ struct ShareListResult {
     encrypted:        bool = false,
 }
 
-fn smb_diagnostic(rc: i64) -> const u8[:] {
+inline fn smb_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_share_name_or_limit"; }
     if rc == 2 { return "smb1_or_unknown_dialect_rejected"; }
@@ -18,7 +18,7 @@ fn smb_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_smb_error";
 }
 
-fn list_share(
+inline fn list_share(
     share:           const u8[:],
     dialect:         i64,
     signed:          bool,
